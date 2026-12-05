@@ -1,0 +1,5 @@
+Put your .AppImage files, Linux binaries, or .sh scripts in this folder.
+
+Once Alpine Linux is running, double-click "AppBox Apps" on the Alpine desktop
+(or run `appbox-apps` in the terminal) to browse, download, and launch anything
+you place here — even if you add files while Alpine is already running!

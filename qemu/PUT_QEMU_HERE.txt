@@ -1,0 +1,9 @@
+Extract the portable QEMU files (from https://qemu.weilnetz.de/w64/) into this folder.
+
+Expected files directly inside this folder:
+  - qemu-system-x86_64.exe
+  - qemu-img.exe
+  - (along with the accompanying .dll files and share\ folder)
+
+Tip: You can extract the QEMU installer .exe using 7-Zip (Right-click -> 7-Zip -> Extract Here)
+without needing administrator privileges!

@@ -1,0 +1,4 @@
+Place your Alpine Linux x86_64 ISO file here (e.g. alpine-standard-3.21.x-x86_64.iso).
+
+Download from: https://alpinelinux.org/downloads/
+Recommended: "Standard" x86_64 ISO.
