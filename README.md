@@ -1,6 +1,6 @@
 # AppBox
 
-**AppBox** is a zero-admin, portable launcher for running **Alpine Linux** with a lightweight **XFCE4 GUI desktop** and **AppImage** support on Windows using **portable QEMU**.
+**AppBox** is a zero-admin, portable launcher for running **Alpine Linux** with a lightweight **XFCE4 GUI desktop** (or **Minimal Display + SSH**) and **AppImage** support on Windows using **portable QEMU**.
 
 All OS changes, installed packages, and files are saved to a persistent virtual disk (`disk\appbox.qcow2`) — nothing sits only in RAM.
 
@@ -10,12 +10,14 @@ All OS changes, installed packages, and files are saved to a persistent virtual 
 
 - **100% No Admin Privileges Required**:
   - Adds portable `qemu\` to your **User** `PATH`.
-  - Auto-detects hardware acceleration (**WHPX** / **HAXM**) and falls back cleanly to multi-threaded **TCG** if unavailable.
+  - Auto-detects hardware acceleration (**WHPX** / **HAXM**) and falls back cleanly to multi-threaded **TCG** (`tb-size=512`) if unavailable.
   - Shares your `apps\` folder with Alpine over a local `127.0.0.1` loopback bridge (no Windows Firewall prompts).
 - **Persistent Virtual Drive**: Uses a dynamic `20G` `qcow2` disk image (`disk\appbox.qcow2`) that only consumes space you actually use.
-- **Smooth GUI Desktop**: Pre-configures **XFCE4**, **LightDM** (auto-login), **Xorg**, **Mesa**, **PulseAudio** sound, and USB tablet mouse integration.
-- **AppImage & Linux App Support**: Installs `gcompat`, `libc6-compat`, `fuse`, and `appbox-run` so you can drop `.AppImage` files into `apps\` on Windows and launch them inside Alpine via the **AppBox Apps** desktop shortcut.
-- **Tuned for 16 GB RAM / AMD Integrated Graphics**: Defaults to `4096M` RAM and `4` CPU cores (configurable in `config.ini`).
+- **Smooth GUI Desktop (or Minimal Xorg + SSH)**:
+  - **Full XFCE4 Desktop** with LightDM auto-login, Mesa, PulseAudio, and USB tablet mouse integration.
+  - **Minimal Display + SSH** (`provision-minimal.sh`) with bare Xorg + Openbox + X11 forwarding over SSH (no desktop environment).
+- **AppImage & Linux App Support**: Installs `gcompat`, `libc6-compat`, `fuse`, and `appbox-run` (extract-once cached for fast launches) so you can drop `.AppImage` files into `apps\` on Windows and launch them inside Alpine via **AppBox Apps**.
+- **Tuned for 16 GB RAM / AMD Integrated Graphics**: Defaults to `4096M` RAM, `4` CPU cores, `sdl` display, and `Fullscreen=true` (`Ctrl+Alt+F` toggles fullscreen).
 
 ---
 
@@ -26,11 +28,12 @@ AppBox/
 ├── AppBox.bat          # Interactive launcher menu
 ├── setup.bat           # First-time setup (adds QEMU to User PATH + creates virtual disk)
 ├── start.bat           # Directly boot installed Alpine Linux
-├── config.ini          # VM settings (RAM, CPU cores, disk size, display, ports)
+├── config.ini          # VM settings (RAM, CPU cores, disk size, display, fullscreen, ports)
 ├── qemu/               # <-- Extract portable QEMU files here
 ├── iso/                # <-- Place Alpine Linux x86_64 ISO here
 ├── apps/               # <-- Drop .AppImage / Linux app files here
 ├── disk/               # Persistent virtual hard drive (appbox.qcow2)
+├── logs/               # Windows, QEMU, and file server logs
 └── scripts/            # Windows & Alpine provisioning/helper scripts
 ```
 
@@ -63,14 +66,20 @@ This will:
      poweroff
      ```
 
-### 4. Provision XFCE4 GUI & AppImage Support
+### 4. Provision GUI & AppImage Support
 1. Double-click **`start.bat`** (or choose **3** in `AppBox.bat`) to boot from the installed virtual disk.
 2. Log in as `root` with the password you set during `setup-alpine`.
-3. Run this single command to install the XFCE4 desktop, graphics, audio, `gcompat`, `fuse`, and the AppBox Apps launcher:
-   ```sh
-   wget -qO- http://10.0.2.2:8090/provision.sh | sh
-   ```
-4. Once complete, Alpine will automatically reboot into the **XFCE4 desktop** (user: `appbox`, password: `appbox`).
+3. Choose **one** of these provisioning modes:
+   - **Option A — Full XFCE4 Desktop** (taskbar, file manager, auto-login):
+     ```sh
+     wget -O - http://10.0.2.2:8090/provision.sh | sh
+     ```
+     Alpine will automatically reboot into the **XFCE4 desktop** (user: `appbox`, password: `appbox`).
+   - **Option B — Minimal Display + SSH (No Desktop Environment)** (bare Xorg + Openbox + X11 forwarding + AppImage libs):
+     ```sh
+     wget -O - http://10.0.2.2:8090/provision-minimal.sh | sh
+     ```
+     After reboot, log in as `appbox` (password `appbox`) and run `startx` for a bare display, or connect via SSH (`AppBox.bat` → **Option 4**) with `ssh -Y -p 2222 appbox@localhost` if using an X server on Windows.
 
 ---
 
@@ -93,7 +102,7 @@ AppBox forwards local port `2222` to Alpine's SSH port `22`:
 ```powershell
 ssh -p 2222 appbox@localhost
 ```
-(Default password: `appbox`)
+(Default password: `appbox`, or use **Option 4** in `AppBox.bat`.)
 
 ---
 
@@ -102,5 +111,21 @@ ssh -p 2222 appbox@localhost
 Edit `config.ini` to adjust:
 - `Memory=4096M` — Increase to `6144M` or `8192M` if running heavy apps.
 - `Cores=4` — Match up to half your logical CPU threads.
-- `Accel=auto` — Automatically uses `whpx` if Windows Hypervisor Platform is enabled, otherwise `tcg,thread=multi`.
-- `Display=gtk` — Switch to `sdl` if preferred.
+- `Accel=auto` — Automatically uses `whpx` if Windows Hypervisor Platform is enabled, otherwise `tcg,thread=multi,tb-size=512`.
+- `Display=sdl` — Uses SDL2 for fast blitting and low cursor latency (or `gtk`).
+- `Fullscreen=true` — Launches QEMU in fullscreen mode (press **`Ctrl+Alt+F`** anytime to toggle fullscreen/windowed).
+
+---
+
+## Troubleshooting & Logs
+
+Every component saves timestamped logs so you can easily see what went wrong:
+
+- **Windows (`logs\` folder, or option 7 in `AppBox.bat`)**:
+  - `logs\appbox.log` — Setup, User `PATH`, accelerator detection (`whpx`/`hax`/`tcg`), QEMU command line, and exit codes.
+  - `logs\qemu-stderr.log` / `logs\qemu-stdout.log` — Raw QEMU console/error output.
+  - `logs\fileserver.log` — Host-to-guest HTTP file server requests and errors.
+- **Inside Alpine Linux**:
+  - `/var/log/appbox-provision.log` — Output from `alpine-provision.sh` / `alpine-provision-minimal.sh`.
+  - `~/.local/share/appbox/logs/appbox-run.log` — AppImage launch & extraction logs.
+  - `~/.local/share/appbox/logs/appbox-apps.log` — AppBox Apps GUI download & launch logs.

@@ -1,0 +1,208 @@
+﻿[2026-12-04 16:48:09] [INFO] ==========================================
+[2026-12-04 16:48:09] [INFO] Session started (Action=install, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 16:48:09] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 16:48:09] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 16:48:09] [INFO] Using Alpine ISO: C:\Users\const\Documents\AppBox\iso\alpine-standard-3.25.0-x86_64.iso
+[2026-12-04 16:48:09] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 16:48:09] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 16:48:09] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 16:48:09] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 16:48:09] [INFO] Host file share started (PID=18496) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 16:48:09] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox (Alpine Linux) -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -cdrom "C:\Users\const\Documents\AppBox\iso\alpine-standard-3.25.0-x86_64.iso" -boot d
+[2026-12-04 16:48:09] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 16:48:11] [INFO] QEMU exited with code: 1
+[2026-12-04 16:48:11] [ERROR] QEMU exited with non-zero code (1). Check C:\Users\const\Documents\AppBox\logs\qemu-stderr.log for details.
+[2026-12-04 16:48:11] [INFO] Stopped host file share (PID=18496).
+[2026-12-04 16:49:30] [INFO] ==========================================
+[2026-12-04 16:49:30] [INFO] Session started (Action=install, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 16:49:30] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 16:49:30] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 16:49:30] [INFO] Using Alpine ISO: C:\Users\const\Documents\AppBox\iso\alpine-standard-3.25.0-x86_64.iso
+[2026-12-04 16:49:30] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 16:49:30] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 16:49:30] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 16:49:30] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 16:49:30] [INFO] Host file share started (PID=16388) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 16:49:30] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -cdrom "C:\Users\const\Documents\AppBox\iso\alpine-standard-3.25.0-x86_64.iso" -boot d
+[2026-12-04 16:49:30] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 16:50:12] [INFO] QEMU exited with code: 0
+[2026-12-04 16:50:12] [INFO] Stopped host file share (PID=16388).
+[2026-12-04 16:50:28] [INFO] ==========================================
+[2026-12-04 16:50:28] [INFO] Session started (Action=install, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 16:50:28] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 16:50:28] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 16:50:28] [INFO] Using Alpine ISO: C:\Users\const\Documents\AppBox\iso\alpine-standard-3.25.0-x86_64.iso
+[2026-12-04 16:50:28] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 16:50:28] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 16:50:28] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 16:50:28] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 16:50:28] [INFO] Host file share started (PID=17232) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 16:50:28] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -cdrom "C:\Users\const\Documents\AppBox\iso\alpine-standard-3.25.0-x86_64.iso" -boot d
+[2026-12-04 16:50:28] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 16:56:10] [INFO] QEMU exited with code: 0
+[2026-12-04 16:56:10] [INFO] Stopped host file share (PID=17232).
+[2026-12-04 16:56:20] [INFO] ==========================================
+[2026-12-04 16:56:20] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 16:56:20] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 16:56:20] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 16:56:20] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 16:56:20] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 16:56:20] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 16:56:20] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 16:56:21] [INFO] Host file share started (PID=8768) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 16:56:21] [OK] Starting AppBox...
+[2026-12-04 16:56:21] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -boot c
+[2026-12-04 16:56:21] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 17:08:50] [INFO] QEMU exited with code: 0
+[2026-12-04 17:08:50] [INFO] Stopped host file share (PID=8768).
+[2026-12-04 17:09:12] [INFO] ==========================================
+[2026-12-04 17:09:12] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:09:12] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:09:12] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 17:09:12] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 17:09:12] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 17:09:12] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 17:09:12] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 17:09:12] [INFO] Host file share started (PID=1112) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 17:09:12] [OK] Starting AppBox...
+[2026-12-04 17:09:12] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -boot c
+[2026-12-04 17:09:12] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 17:09:37] [INFO] QEMU exited with code: 0
+[2026-12-04 17:09:37] [INFO] Stopped host file share (PID=1112).
+[2026-12-04 17:09:41] [INFO] ==========================================
+[2026-12-04 17:09:41] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:09:41] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:09:41] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 17:09:41] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 17:09:41] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 17:09:41] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 17:09:41] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 17:09:41] [INFO] Host file share started (PID=13624) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 17:09:41] [OK] Starting AppBox...
+[2026-12-04 17:09:41] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -boot c
+[2026-12-04 17:09:41] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 17:17:38] [INFO] QEMU exited with code: 0
+[2026-12-04 17:17:38] [INFO] Stopped host file share (PID=13624).
+[2026-12-04 17:17:41] [INFO] ==========================================
+[2026-12-04 17:17:41] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:17:41] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:17:41] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 17:17:41] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 17:17:41] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 17:17:41] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 17:17:41] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 17:17:41] [INFO] Host file share started (PID=1124) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 17:17:41] [OK] Starting AppBox...
+[2026-12-04 17:17:41] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -boot c
+[2026-12-04 17:17:41] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 17:18:25] [INFO] ==========================================
+[2026-12-04 17:18:25] [INFO] Session started (Action=ssh, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:18:25] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:18:25] [OK] Connecting via SSH to appbox@localhost:2222 (default password: appbox)...
+[2026-12-04 17:22:59] [INFO] ==========================================
+[2026-12-04 17:22:59] [INFO] Session started (Action=ssh, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:22:59] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:22:59] [OK] Connecting via SSH to appbox@localhost:2222 (default password: appbox)...
+[2026-12-04 17:23:18] [INFO] QEMU exited with code: 0
+[2026-12-04 17:23:18] [INFO] Stopped host file share (PID=1124).
+[2026-12-04 17:23:27] [INFO] ==========================================
+[2026-12-04 17:23:27] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:23:27] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:23:27] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 17:23:27] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 17:23:28] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 17:23:28] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 17:23:28] [WARN] Hardware virtualization unavailable; using multi-threaded TCG.
+[2026-12-04 17:23:28] [INFO] Host file share started (PID=9836) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 17:23:28] [OK] Starting AppBox...
+[2026-12-04 17:23:28] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi -cpu max -m 4096M -smp 4 -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,discard=unmap -vga virtio -display gtk,show-cursor=on -device qemu-xhci -device usb-tablet -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -boot c
+[2026-12-04 17:23:28] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 17:24:00] [INFO] ==========================================
+[2026-12-04 17:24:00] [INFO] Session started (Action=ssh, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:24:00] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=gtk, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:24:00] [OK] Connecting via SSH to appbox@localhost:2222 (default password: appbox)...
+[2026-12-04 17:27:48] [INFO] QEMU exited with code: 0
+[2026-12-04 17:27:48] [INFO] Stopped host file share (PID=9836).
+[2026-12-04 17:30:58] [INFO] ==========================================
+[2026-12-04 17:30:58] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 17:30:58] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=sdl, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 17:30:58] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 17:30:58] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 17:30:58] [INFO] Accelerator probe 'whpx' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: WHPX: No accelerator found, hr=00000000
+C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel whpx: failed to initialize whpx: No space left on device
+[2026-12-04 17:30:58] [INFO] Accelerator probe 'hax' exited (1): C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe: -accel hax: invalid accelerator hax
+[2026-12-04 17:30:58] [WARN] Hardware virtualization unavailable; using multi-threaded TCG (512MB JIT cache).
+[2026-12-04 17:30:58] [INFO] Host file share started (PID=13072) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 17:30:58] [OK] Starting AppBox...
+[2026-12-04 17:30:58] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel tcg,thread=multi,tb-size=512 -cpu max -m 4096M -smp 4 -rtc base=utc,clock=host -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,aio=threads,discard=unmap -display sdl,show-cursor=on -usb -device usb-tablet -device virtio-balloon-pci -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=720 -boot c
+[2026-12-04 17:30:58] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 17:36:52] [INFO] QEMU exited with code: 0
+[2026-12-04 17:36:52] [INFO] Stopped host file share (PID=13072).
+[2026-12-04 22:47:58] [INFO] ==========================================
+[2026-12-04 22:47:58] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 22:47:58] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=sdl, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 22:47:58] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 22:47:58] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 22:47:59] [INFO] Accelerator probe 'whpx': SUCCEEDED
+[2026-12-04 22:47:59] [OK] Using WHPX (Windows Hypervisor Platform) acceleration.
+[2026-12-04 22:47:59] [INFO] Host file share started (PID=15544) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 22:47:59] [OK] Starting AppBox...
+[2026-12-04 22:47:59] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel whpx,kernel-irqchip=off -cpu max,-invtsc -m 4096M -smp 4 -rtc base=utc,clock=host -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,aio=threads,discard=unmap -display sdl,show-cursor=on -usb -device usb-tablet -device virtio-balloon-pci -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=720 -boot c
+[2026-12-04 22:47:59] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 22:49:35] [INFO] QEMU exited with code: 0
+[2026-12-04 22:49:35] [INFO] Stopped host file share (PID=15544).
+[2026-12-04 22:49:45] [INFO] ==========================================
+[2026-12-04 22:49:45] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 22:49:45] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=sdl, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 22:49:45] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 22:49:45] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 22:49:45] [INFO] Accelerator probe 'whpx': SUCCEEDED
+[2026-12-04 22:49:45] [OK] Using WHPX (Windows Hypervisor Platform) acceleration.
+[2026-12-04 22:49:45] [INFO] Host file share started (PID=5928) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 22:49:45] [OK] Starting AppBox...
+[2026-12-04 22:49:45] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel whpx,kernel-irqchip=off -cpu max,-invtsc -m 4096M -smp 4 -rtc base=utc,clock=host -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,aio=threads,discard=unmap -display sdl,show-cursor=on -usb -device usb-tablet -device virtio-balloon-pci -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=720 -boot c
+[2026-12-04 22:49:45] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 22:52:14] [INFO] ==========================================
+[2026-12-04 22:52:14] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 22:52:14] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=sdl, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 22:52:14] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 22:52:14] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 22:52:15] [INFO] Accelerator probe 'whpx': SUCCEEDED
+[2026-12-04 22:52:15] [OK] Using WHPX (Windows Hypervisor Platform) acceleration.
+[2026-12-04 22:52:15] [INFO] Host file share started (PID=5144) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 22:52:15] [OK] Starting AppBox...
+[2026-12-04 22:52:15] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel whpx,kernel-irqchip=off -cpu max,-invtsc -m 4096M -smp 4 -rtc base=utc,clock=host -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,aio=threads,discard=unmap -display sdl,show-cursor=on -usb -device usb-tablet -device virtio-balloon-pci -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=720 -boot c
+[2026-12-04 22:52:15] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 23:01:17] [INFO] ==========================================
+[2026-12-04 23:01:17] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-04 23:01:17] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=sdl, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-04 23:01:17] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-04 23:01:17] [INFO] Detecting fastest CPU accelerator...
+[2026-12-04 23:01:18] [INFO] Accelerator probe 'whpx': SUCCEEDED
+[2026-12-04 23:01:18] [OK] Using WHPX (Windows Hypervisor Platform) acceleration.
+[2026-12-04 23:01:18] [INFO] Host file share started (PID=14236) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-04 23:01:18] [OK] Starting AppBox...
+[2026-12-04 23:01:18] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel whpx,kernel-irqchip=off -cpu max,-invtsc -m 4096M -smp 4 -rtc base=utc,clock=host -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,aio=threads,discard=unmap -display sdl,show-cursor=on -usb -device usb-tablet -device virtio-balloon-pci -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=720 -boot c
+[2026-12-04 23:01:18] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-04 23:03:03] [INFO] QEMU exited with code: 0
+[2026-12-05 14:53:59] [INFO] ==========================================
+[2026-12-05 14:53:59] [INFO] Session started (Action=start, PS=5.1.26100.9818, OS=Microsoft Windows NT 10.0.26200.0)
+[2026-12-05 14:53:59] [INFO] Loaded config: Accel=auto, Cores=4, DiskSize=20G, Display=sdl, Fullscreen=true, Memory=4096M, SharePort=8090, SshPort=2222, Vga=virtio
+[2026-12-05 14:53:59] [INFO] Verified QEMU binaries in C:\Users\const\Documents\AppBox\qemu
+[2026-12-05 14:53:59] [INFO] Detecting fastest CPU accelerator...
+[2026-12-05 14:54:00] [INFO] Accelerator probe 'whpx': SUCCEEDED
+[2026-12-05 14:54:00] [OK] Using WHPX (Windows Hypervisor Platform) acceleration.
+[2026-12-05 14:54:00] [INFO] Host file share started (PID=6264) on 127.0.0.1:8090 (Guest: http://10.0.2.2:8090)
+[2026-12-05 14:54:00] [OK] Starting AppBox...
+[2026-12-05 14:54:00] [INFO] Launching QEMU: C:\Users\const\Documents\AppBox\qemu\qemu-system-x86_64.exe -name AppBox -machine q35 -accel whpx,kernel-irqchip=off -cpu max,-invtsc -m 4096M -smp 4 -rtc base=utc,clock=host -drive file="C:\Users\const\Documents\AppBox\disk\appbox.qcow2",if=virtio,cache=writeback,aio=threads,discard=unmap -display sdl,show-cursor=on,full-screen=on -usb -device usb-tablet -device virtio-balloon-pci -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 -audiodev dsound,id=snd0 -device ich9-intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=720 -boot c
+[2026-12-05 14:54:00] [INFO] QEMU stdout/stderr logs: C:\Users\const\Documents\AppBox\logs\qemu-stdout.log | C:\Users\const\Documents\AppBox\logs\qemu-stderr.log
+[2026-12-05 14:57:03] [INFO] QEMU exited with code: 0
+[2026-12-05 14:57:03] [INFO] Stopped host file share (PID=6264).

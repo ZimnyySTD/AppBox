@@ -1,0 +1,40 @@
+﻿[2026-12-04 16:48:10] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 16:48:10] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 16:49:30] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 16:49:30] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 16:50:28] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 16:50:28] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 16:56:21] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 16:56:21] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 17:09:12] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 17:09:12] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 17:09:41] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 17:09:41] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 17:14:47] [INFO] Request: GET /provision-minimal.sh HTTP/1.1
+[2026-12-04 17:14:47] [INFO] 200 OK -> alpine-provision-minimal.sh (4813 bytes)
+[2026-12-04 17:15:29] [INFO] Request: GET /appbox-run.sh HTTP/1.1
+[2026-12-04 17:15:29] [INFO] 200 OK -> appbox-run.sh (1704 bytes)
+[2026-12-04 17:15:29] [INFO] Request: GET /appbox-apps-gui.sh HTTP/1.1
+[2026-12-04 17:15:29] [INFO] 200 OK -> appbox-apps-gui.sh (1951 bytes)
+[2026-12-04 17:17:41] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 17:17:41] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 17:23:28] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 17:23:28] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 17:24:17] [INFO] Request: GET /provision-minimal.sh HTTP/1.1
+[2026-12-04 17:24:17] [INFO] 200 OK -> alpine-provision-minimal.sh (5448 bytes)
+[2026-12-04 17:24:38] [INFO] Request: GET /appbox-run.sh HTTP/1.1
+[2026-12-04 17:24:38] [INFO] 200 OK -> appbox-run.sh (1704 bytes)
+[2026-12-04 17:24:38] [INFO] Request: GET /appbox-apps-gui.sh HTTP/1.1
+[2026-12-04 17:24:38] [INFO] 200 OK -> appbox-apps-gui.sh (1951 bytes)
+[2026-12-04 17:30:58] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 17:30:58] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 22:48:00] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 22:48:00] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 22:49:46] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 22:49:46] [INFO] Listening on 127.0.0.1:8090
+[2026-12-04 22:52:15] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 22:52:15] [ERROR] Failed to start TcpListener on port 8090: Exception calling "Start" with "0" argument(s): "Only one usage of each socket address (protocol/network address/port) is normally permitted"
+[2026-12-04 23:01:18] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-04 23:01:18] [ERROR] Failed to start TcpListener on port 8090: Exception calling "Start" with "0" argument(s): "Only one usage of each socket address (protocol/network address/port) is normally permitted"
+[2026-12-05 14:54:00] [INFO] === File server starting on 127.0.0.1:8090 (RootDir: C:\Users\const\Documents\AppBox) ===
+[2026-12-05 14:54:00] [INFO] Listening on 127.0.0.1:8090

@@ -7,9 +7,30 @@ $ErrorActionPreference = "Stop"
 
 $AppsDir = Join-Path $RootDir "apps"
 $ScriptsDir = Join-Path $RootDir "scripts"
+$LogsDir = Join-Path $RootDir "logs"
+if (-not (Test-Path -LiteralPath $LogsDir)) { New-Item -ItemType Directory -Path $LogsDir | Out-Null }
+$LogFile = Join-Path $LogsDir "fileserver.log"
 
-$Listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
-$Listener.Start()
+function Write-ServerLog {
+    param(
+        [string]$Message,
+        [string]$Level = "INFO"
+    )
+    $ts = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    $line = "[$ts] [$Level] $Message"
+    Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8 -ErrorAction SilentlyContinue
+}
+
+Write-ServerLog "=== File server starting on 127.0.0.1:$Port (RootDir: $RootDir) ==="
+try {
+    $Listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
+    $Listener.Start()
+    Write-ServerLog "Listening on 127.0.0.1:$Port"
+}
+catch {
+    Write-ServerLog "Failed to start TcpListener on port ${Port}: $($_.Exception.Message)" "ERROR"
+    throw
+}
 
 function Send-Response {
     param(
@@ -75,18 +96,25 @@ try {
             if ($parts.Length -lt 2) { continue }
             $rawPath = $parts[1].Split('?')[0]
             $decodedPath = [System.Uri]::UnescapeDataString($rawPath)
+            Write-ServerLog "Request: $requestLine"
 
-            if ($decodedPath -eq "/provision.sh" -or $decodedPath -eq "/appbox-run.sh" -or $decodedPath -eq "/appbox-apps-gui.sh") {
-                $scriptName = if ($decodedPath -eq "/provision.sh") { "alpine-provision.sh" } else { $decodedPath.TrimStart('/') }
+            if ($decodedPath -eq "/provision.sh" -or $decodedPath -eq "/provision-minimal.sh" -or $decodedPath -eq "/appbox-run.sh" -or $decodedPath -eq "/appbox-apps-gui.sh") {
+                $scriptName = switch ($decodedPath) {
+                    "/provision.sh"         { "alpine-provision.sh" }
+                    "/provision-minimal.sh" { "alpine-provision-minimal.sh" }
+                    default                 { $decodedPath.TrimStart('/') }
+                }
                 $scriptPath = Join-Path $ScriptsDir $scriptName
                 if (Test-Path -LiteralPath $scriptPath) {
                     # Normalize CRLF to LF so Alpine sh executes cleanly
                     $text = [System.IO.File]::ReadAllText($scriptPath) -replace "`r`n", "`n"
                     $bytes = [System.Text.Encoding]::UTF8.GetBytes($text)
                     Send-Response -Stream $stream -StatusCode 200 -StatusText "OK" -ContentType "text/plain; charset=utf-8" -BodyBytes $bytes
+                    Write-ServerLog "200 OK -> $scriptName ($($bytes.Length) bytes)"
                 } else {
                     $bytes = [System.Text.Encoding]::UTF8.GetBytes("Not found")
                     Send-Response -Stream $stream -StatusCode 404 -StatusText "Not Found" -ContentType "text/plain" -BodyBytes $bytes
+                    Write-ServerLog "404 Not Found -> $scriptName" "WARN"
                 }
             }
             elseif ($decodedPath -eq "/apps" -or $decodedPath -eq "/apps/") {
@@ -98,8 +126,10 @@ try {
                     if ($listing.Length -gt 0) { $listing += "`n" }
                     $bytes = [System.Text.Encoding]::UTF8.GetBytes($listing)
                     Send-Response -Stream $stream -StatusCode 200 -StatusText "OK" -ContentType "text/plain; charset=utf-8" -BodyBytes $bytes
+                    Write-ServerLog "200 OK -> /apps/ ($(@($files).Count) files)"
                 } else {
                     Send-Response -Stream $stream -StatusCode 200 -StatusText "OK" -ContentType "text/plain" -BodyBytes @()
+                    Write-ServerLog "200 OK -> /apps/ (apps dir missing)" "WARN"
                 }
             }
             elseif ($decodedPath.StartsWith("/apps/")) {
@@ -108,23 +138,27 @@ try {
                 if ($fileName.Contains("..") -or $fileName.Contains("/") -or $fileName.Contains("\")) {
                     $bytes = [System.Text.Encoding]::UTF8.GetBytes("Forbidden")
                     Send-Response -Stream $stream -StatusCode 403 -StatusText "Forbidden" -ContentType "text/plain" -BodyBytes $bytes
+                    Write-ServerLog "403 Forbidden -> $decodedPath" "WARN"
                 } else {
                     $target = Join-Path $AppsDir $fileName
                     if (Test-Path -LiteralPath $target -PathType Leaf) {
                         Send-FileStream -Stream $stream -FilePath $target
+                        Write-ServerLog "200 OK -> /apps/$fileName"
                     } else {
                         $bytes = [System.Text.Encoding]::UTF8.GetBytes("Not found")
                         Send-Response -Stream $stream -StatusCode 404 -StatusText "Not Found" -ContentType "text/plain" -BodyBytes $bytes
+                        Write-ServerLog "404 Not Found -> /apps/$fileName" "WARN"
                     }
                 }
             }
             else {
                 $bytes = [System.Text.Encoding]::UTF8.GetBytes("AppBox Host Share Active")
                 Send-Response -Stream $stream -StatusCode 200 -StatusText "OK" -ContentType "text/plain" -BodyBytes $bytes
+                Write-ServerLog "200 OK -> $decodedPath"
             }
         }
         catch {
-            # Ignore per-connection errors so server stays alive
+            Write-ServerLog "Connection error: $($_.Exception.Message)" "ERROR"
         }
         finally {
             $client.Close()
@@ -132,5 +166,6 @@ try {
     }
 }
 finally {
-    $Listener.Stop()
+    Write-ServerLog "File server stopping."
+    if ($Listener) { $Listener.Stop() }
 }
